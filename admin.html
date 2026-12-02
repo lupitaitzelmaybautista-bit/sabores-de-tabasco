@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administración – Sabores de Tabasco</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Logo de Sabores de Tabasco" width="52" height="52"><span>SABORES DE TABASCO</span></a>
+</header>
+<nav class="nav" aria-label="Menú">
+  <a href="#" data-nav="back" class="btn-nav btn-flecha" aria-label="Regresar a la página anterior" title="Regresar">←</a>
+  <a href="index.html" class="btn-nav">Inicio</a>
+  <a href="#" class="btn-nav" id="adm-salir">Cerrar sesión</a>
+</nav>
+<main id="contenido">
+  <h1>Administración</h1>
+  <p id="adm-estado" class="pmsg" role="status">Comprobando tu sesión…</p>
+  <div id="adm-panel" hidden>
+    <div class="tabs adm-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="inventario" aria-selected="true">Inventario</button>
+      <button type="button" role="tab" data-tab="usuarios" aria-selected="false">Usuarios</button>
+      <button type="button" role="tab" data-tab="pedidos" aria-selected="false">Pedidos</button>
+    </div>
+    <p id="adm-msg" class="pmsg" role="alert" hidden></p>
+
+    <section id="tab-inventario">
+      <h2>Inventario de dulces</h2>
+      <p class="mut">Aquí puedes cambiar el nombre, la descripción y la foto de cada dulce, agregar dulces nuevos o borrarlos (si ya tienen pedidos, mejor ocúltalos con "Visible"). Cada dulce inicia con 500. Cuando quedan pocos aparece la etiqueta "Quedan pocos" aquí y un aviso en la tienda. Existencias vacías = sin control de inventario (siempre disponible). Con 0 el dulce aparece como "Agotado". Para agregar mercancía usa "Sumar" (ej. 50). "Visible" oculta o muestra el dulce en la tienda. Las ventas pagadas descuentan solas.</p>
+      <h3>Agregar dulce nuevo</h3>
+      <form id="form-dulce" class="adm-form" novalidate>
+        <label for="n-nombre">Nombre</label><input id="n-nombre" maxlength="80" autocomplete="off" placeholder="Ej. Dulce de ciruela">
+        <label for="n-desc">Descripción (opcional)</label><input id="n-desc" maxlength="500" autocomplete="off" placeholder="Se muestra en la página del dulce">
+        <label for="n-stock">Existencias (vacío = 500)</label><input id="n-stock" type="number" min="0" step="1" inputmode="numeric" placeholder="500">
+        <label for="n-foto">Foto (JPG, PNG o WEBP, máximo 4 MB)</label><input id="n-foto" type="file" accept="image/jpeg,image/png,image/webp">
+        <button class="ok" id="n-guardar" type="submit">Agregar dulce</button>
+      </form>
+      <h3>Dulces del catálogo</h3>
+      <div class="adm-scroll"><table class="adm-tabla" id="tabla-prod"><thead><tr><th>Dulce</th><th>Existencias</th><th>Agregar / quitar</th><th>Visible</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="tab-usuarios" hidden>
+      <h2>Agregar usuario</h2>
+      <form id="form-user" class="adm-form" novalidate>
+        <label for="u-nombre">Nombre</label><input id="u-nombre" maxlength="80" autocomplete="off">
+        <label for="u-email">Correo electrónico</label><input id="u-email" type="email" autocomplete="off">
+        <label for="u-pass">Contraseña (mínimo 8 caracteres)</label><input id="u-pass" type="password" autocomplete="new-password">
+        <label for="u-rol">Rol</label><select id="u-rol"><option value="cliente">Cliente</option><option value="admin">Administrador</option></select>
+        <button class="ok" type="submit">Crear usuario</button>
+      </form>
+      <h2>Usuarios</h2>
+      <div class="adm-scroll"><table class="adm-tabla" id="tabla-user"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="tab-pedidos" hidden>
+      <h2>Últimos pedidos</h2>
+      <p class="mut">Un pedido aparece como "pagado" solo cuando el proveedor de pago (PayPal) lo confirma al servidor.</p>
+      <div class="adm-scroll"><table class="adm-tabla" id="tabla-ped"><thead><tr><th>Fecha</th><th>Cliente</th><th>Contacto</th><th>Dulces</th><th>Total</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</main>
+<footer class="foot"><nav class="flinks" aria-label="Información"><a href="index.html">Inicio</a></nav></footer>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

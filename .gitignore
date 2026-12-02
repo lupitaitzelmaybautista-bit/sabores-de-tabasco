@@ -1,0 +1,11 @@
+.env
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+*.pem
+*.key

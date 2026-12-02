@@ -1,0 +1,17 @@
+SABORES DE TABASCO - sitio web con servidor
+Páginas: index.html (dulces), producto.html, carrito.html, pago.html, gracias.html, envios.html, login.html, admin.html.
+Base de datos MySQL/MariaDB de XAMPP: antes de iniciar, importa base_de_datos/sabores_de_tabasco.sql desde phpMyAdmin
+Estilos: css/styles.css · Lógica del navegador: js/ · Fotos: img/ · Servidor y base de datos: backend/
+PARA ENCENDER EL SITIO: Windows -> doble clic en INICIAR-SITIO.bat | Mac/Linux -> ./iniciar-sitio.sh
+Siempre abre el sitio en http://localhost:3000 (NO desde XAMPP ni haciendo doble clic en un .html).
+El backend guarda datos en MySQL de XAMPP. Inicia MySQL e importa la base antes de encender el sitio: lee backend/README.md
+(resumen: cd backend, npm install, copiar .env.example a .env, npm run crear-admin, npm start, abrir http://localhost:3000).
+El carrito se guarda en el navegador. Nunca se guardan datos de tarjeta; el pago se hace solo con PayPal, en la página de PayPal.
+
+PAYPAL: en la carpeta backend ejecuta "npm run configurar-paypal" y pega tu Client ID y Secret; reinicia el servidor.
+SI NO PUEDES INICIAR SESION: el servidor debe estar encendido y el sitio abierto en http://localhost:3000 (ver backend/README.md, seccion "Si no puedes iniciar sesion").
+
+NOTA: ya no se necesita Visual Studio ni compilar nada (la base de datos y el cifrado de contrasenas vienen dentro de Node.js 22.13 o mas nuevo).
+
+METODO DE PAGO: solo PayPal. Pega tus claves en backend/.env (PAYPAL_CLIENT_ID y PAYPAL_CLIENT_SECRET) o ejecuta "npm run configurar-paypal" dentro de backend. Reinicia el servidor.
+

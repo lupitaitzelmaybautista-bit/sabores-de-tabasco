@@ -1,0 +1,31 @@
+{
+  "name": "sabores-de-tabasco-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API y servidor del sitio Sabores de Tabasco",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "crear-admin": "node scripts/crear-admin.js",
+    "respaldo": "node scripts/respaldo.js",
+    "configurar-paypal": "node scripts/configurar-paypal.js",
+    "migrar-sqlite": "node scripts/migrar-sqlite.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "google-auth-library": "^11.3.0",
+    "helmet": "^8.3.0",
+    "mysql2": "^3.24.6",
+    "stripe": "^23.0.0",
+    "zod": "^4.6.7"
+  }
+}
