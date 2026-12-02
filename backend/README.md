@@ -126,8 +126,14 @@ Usan Stripe, PayPal, Mercado Pago y Google simulados; no cobran ni llaman a serv
 ## Seguridad incluida
 Argon2id · cookies HttpOnly + SameSite · token de sesión guardado solo como hash · mismo error para correo inexistente o contraseña incorrecta · límite de intentos (por IP y por correo) · validación con Zod en el servidor · CORS limitado a tu dominio · cabeceras de seguridad (Helmet y CSP) · solo se sirven las páginas del sitio (nunca `.env` ni la base de datos) · webhook con firma y sin procesar dos veces el mismo evento · el servidor valida existencias y precios.
 
+## Despliegue en Railway
+1. Conecta el repositorio y deja la raíz del proyecto como directorio de despliegue. El `Dockerfile` de la raíz instala las dependencias de `backend/`, incluye las páginas del sitio e inicializa el esquema MySQL antes de arrancar la API.
+2. Agrega un servicio MySQL al proyecto. El servidor acepta las variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD` y `MYSQLDATABASE` que Railway proporciona; también puedes definir sus equivalentes `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` y `DB_NAME`.
+3. Configura `BASE_URL` con el dominio HTTPS de Railway y `TRUST_PROXY=1`. No subas secretos al repositorio; define credenciales de proveedores como variables privadas en Railway.
+4. Genera un dominio público para el servicio web. El checkout permanecerá deshabilitado hasta que configures y pruebes las credenciales de pago.
+
 ## Para publicar el sitio con pagos reales
-1. Un servicio con **disco persistente** donde corra Node (Render, Railway, Fly.io o un VPS) y un dominio con **https**. Si el disco no es persistente, perderás la base de datos en cada reinicio.
+1. Usa un servicio Node con **MySQL administrado o persistente** y un dominio con **https**. Una base MySQL en el sistema de archivos del contenedor no es persistente.
 2. `BASE_URL=https://tu-dominio.com`, `TRUST_PROXY=1`, y las variables en el panel del servicio (no en archivos).
 3. Cuenta de **Stripe verificada** (datos fiscales y cuenta bancaria del negocio), claves `sk_live_…` y un webhook de producción hacia `https://tu-dominio.com/api/webhooks/stripe` con el evento `checkout.session.completed` (y los `async_payment_*` y `expired`).
 4. Para Google: agrega el dominio https y su URI de redirección en Google Cloud, y publica la pantalla de consentimiento.
